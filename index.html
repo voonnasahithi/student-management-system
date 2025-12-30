@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Student Management System</h1>
+            <p>Manage and organize student information efficiently</p>
+        </header>
+
+        <div class="alert" id="alert">
+            <span id="alertMessage"></span>
+        </div>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <div class="card form-card">
+                <h2>Add Student</h2>
+                <form id="studentForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name *</label>
+                        <input type="text" id="studentName" placeholder="Enter full name" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rollNumber">Roll Number / Student ID *</label>
+                        <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+                        <div class="error-message" id="rollError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="branch">Branch / Department *</label>
+                        <select id="branch" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Chemical">Chemical</option>
+                        </select>
+                        <div class="error-message" id="branchError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year / Class *</label>
+                        <select id="year" required>
+                            <option value="">Select Year</option>
+                            <option value="First Year">First Year</option>
+                            <option value="Second Year">Second Year</option>
+                            <option value="Third Year">Third Year</option>
+                            <option value="Fourth Year">Fourth Year</option>
+                        </select>
+                        <div class="error-message" id="yearError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="marks">Marks / Grade *</label>
+                        <input type="number" id="marks" placeholder="Enter marks" min="0" max="100" required>
+                        <div class="error-message" id="marksError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="Enter email address" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="Enter phone number" required>
+                        <div class="error-message" id="phoneError"></div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn-primary" id="submitBtn">Add Student</button>
+                        <button type="reset" class="btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- List Section -->
+            <div class="card list-card">
+                <h2>Student List</h2>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search by name or roll number...">
+                        <button type="button" onclick="app.clearSearch()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="studentTable">
+                        <thead>
+                            <tr>
+                                <th>Roll No</th>
+                                <th>Name</th>
+                                <th>Branch</th>
+                                <th>Year</th>
+                                <th>Marks</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <div class="empty-state-icon">📭</div>
+                        <p>No students found. Add a new student to get started!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">Confirm Delete</div>
+            <div class="modal-body">
+                Are you sure you want to delete <strong id="deleteStudentName"></strong>? This action cannot be undone.
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="app.closeDeleteModal()">Cancel</button>
+                <button class="btn-confirm" onclick="app.confirmDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
